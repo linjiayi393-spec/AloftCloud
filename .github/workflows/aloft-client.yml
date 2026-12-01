@@ -127,6 +127,16 @@ jobs:
           echo 'a41b5d356aea97a529fe27e0f7316d2f9d946d75927476cf9cf1b90637d00505  core/Clash.Meta/component/ca/ca-certificates.crt' | sha256sum -c -
           flutter pub get
           flutter gen-l10n
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path('android/app/src/main/res').resolve()
+          obsolete = [root / f'mipmap-{density}' / 'ic_launcher.webp' for density in ('mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi')]
+          obsolete.append(root / 'values' / 'ic_launcher_background.xml')
+          for asset in obsolete:
+              if not asset.resolve().is_relative_to(root):
+                  raise RuntimeError('Launcher resource outside Android resources')
+              asset.unlink(missing_ok=True)
+          PY
           dart run flutter_launcher_icons
       - name: Build Android preview
         if: matrix.target == 'android'

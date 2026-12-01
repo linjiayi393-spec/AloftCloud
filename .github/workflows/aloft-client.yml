@@ -102,6 +102,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: nttld/setup-ndk@v1
+        id: android-ndk
         if: matrix.target == 'android'
         with:
           ndk-version: r28c
@@ -140,6 +141,8 @@ jobs:
           dart run flutter_launcher_icons
       - name: Build Android preview
         if: matrix.target == 'android'
+        env:
+          ANDROID_NDK_HOME: ${{ steps.android-ndk.outputs.ndk-path }}
         run: flutter build apk --debug --target-platform android-arm64
       - name: Package Windows preview
         if: matrix.target == 'windows'

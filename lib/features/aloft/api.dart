@@ -38,9 +38,7 @@ class AloftApi implements AloftPanel {
       headers: {'Accept': 'application/json'},
     ));
     client.httpClientAdapter = IOHttpClientAdapter(
-      createHttpClient: () => HttpClient()
-        ..findProxy = (_) => 'DIRECT'
-        ..badCertificateCallback = (_, _, _) => false,
+      createHttpClient: () => HttpClient()..findProxy = (_) => 'DIRECT',
     );
     return client;
   }
